@@ -1,6 +1,7 @@
 {
  "name": "Buku Servis Kendaraan",
  "short_name": "Buku Servis",
+ "description": "Aplikasi catatan servis kendaraan",
  "lang": "id",
  "start_url": "./",
  "scope": "./",

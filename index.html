@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2447c6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Buku Servis Kendaraan</title>
+<meta name="claude:search" content="Buku servis untuk motor dan mobil. Catat nomor plat, tanggal servis, part, rincian pekerjaan, serta biaya part dan jasa, lalu lihat pengingat berdasarkan tanggal dan kilometer.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#14213d;--mute:#5b6784;--line:#d5dced;--blue:#2447c6;--on:#fff;--bad:#c22f2f;--warn:#9a6200;--ok:#17734a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1424;--card:#18213a;--ink:#eaeefb;--mute:#9aa6c6;--line:#2c3860;--blue:#8aa2ff;--on:#0e1424;--bad:#ff8585;--warn:#ffc14d;--ok:#62d6a0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1424;--card:#18213a;--ink:#eaeefb;--mute:#9aa6c6;--line:#2c3860;--blue:#8aa2ff;--on:#0e1424;--bad:#ff8585;--warn:#ffc14d;--ok:#62d6a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,color-mix(in srgb,#7c3aed 22%,var(--bg)),var(--bg) 45%,color-mix(in srgb,#06b6d4 22%,var(--bg))) fixed,var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1,h2{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:9px 12px}
+input,select,textarea{width:100%}
+button{cursor:pointer;font-weight:600;border:0;background:linear-gradient(#fff,#dfe5f5);color:#14213d;box-shadow:0 4px 0 #8f9bc0,0 6px 10px #0003;margin-bottom:6px;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #8f9bc0}
+button.p{background:linear-gradient(#6d5df6,#2447c6);color:#fff;box-shadow:0 4px 0 #162c80,0 6px 10px #0004}
+button[data-a^=hapus]{background:linear-gradient(#e0526a,#b4233c);color:#fff;box-shadow:0 4px 0 #761427,0 6px 10px #0004}
+h1{font-size:34px;color:var(--blue)}
+button:disabled{opacity:.5}
+label{display:block;margin:0 0 10px;font-size:14px;color:var(--mute)}
+label>*{margin-top:4px;color:var(--ink)}
+section{box-shadow:0 8px 20px #1d2a5c26;border-top:5px solid #6d5df6;background:var(--card);border-radius:14px;padding:14px;margin:14px 0}
+.plate{display:inline-block;font:700 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;background:#fff;color:#111;border:3px solid #111;outline:1px solid #888;border-radius:6px;padding:7px 14px}
+.plate{background:linear-gradient(#fff,#e9ecf2 55%,#c6cbd6);border-radius:8px;text-shadow:0 1px 0 #fff,1px 2px 1px #0006;box-shadow:inset 0 2px 2px #fff,inset 0 -3px 4px #0003,0 2px 0 #777,0 4px 0 #555,0 6px 0 #333,0 12px 14px #0006;margin:0 0 10px}
+.kotak{display:block;border-radius:12px;padding:10px;margin:0 0 18px;color:#14213d;color-scheme:light}
+label.kotak,.kotak label{color:#14213d}
+.kotak input,.kotak select,.kotak textarea{background:#fff;color:#14213d;box-shadow:inset 0 3px 5px #0003}
+.kotak .mute{color:#14213d}
+.ungu{background:linear-gradient(#ddd0ff,#b197fc);box-shadow:0 5px 0 #6a45c4,0 9px 14px #0004}
+.biru{background:linear-gradient(#b8e2ff,#6cbcf7);box-shadow:0 5px 0 #1f6fae,0 9px 14px #0004}
+.pink{background:linear-gradient(#ffd0e4,#ff93bd);box-shadow:0 5px 0 #b8416f,0 9px 14px #0004}
+.oranye{background:linear-gradient(#ffd8a8,#ffa94d);box-shadow:0 5px 0 #b86414,0 9px 14px #0004}
+.toska{background:linear-gradient(#b5f5ec,#4fd8c8);box-shadow:0 5px 0 #14857a,0 9px 14px #0004;font-size:20px}
+.kuning{background:linear-gradient(#ffe970,#ffc820);box-shadow:0 5px 0 #b98a00,0 9px 14px #0004}
+.hijau{background:linear-gradient(#8ceba9,#35bd6b);box-shadow:0 5px 0 #1d7a43,0 9px 14px #0004}
+img.foto{display:block;max-width:100%;border-radius:10px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>label{flex:1;min-width:120px}
+.mute{color:var(--mute);font-size:14px}
+.lewat{color:var(--bad)}.segera{color:var(--warn)}.aman{color:var(--ok)}
+.al{border-left:6px solid currentColor}
+.merah{margin:14px 0 18px;padding:12px 14px;border-radius:12px;background:linear-gradient(#d92d3a,#a80f1f);color:#fff;font-weight:600;font-size:18px;box-shadow:0 5px 0 #6e0a14,0 9px 14px #0004}
+.merah .besar{font:700 36px/1.2 'Barlow Condensed',Barlow,sans-serif;margin-bottom:6px}
+details{padding:6px 0}
+summary{cursor:pointer;padding:14px 12px;margin-bottom:8px;border-radius:10px;background:linear-gradient(#8ceba9,#35bd6b);color:#0c2e1a;box-shadow:0 5px 0 #1d7a43,0 8px 12px #0004;touch-action:manipulation;user-select:none}
+summary:active{transform:translateY(4px);box-shadow:0 1px 0 #1d7a43}
+details[open] summary{margin-bottom:12px}
+pre{font:inherit;white-space:pre-wrap;margin:6px 0}
+
+.part{display:grid;grid-template-columns:1fr 58px 110px 40px;gap:6px;margin-bottom:6px}
+.part input,.part button,.jrow input,.jrow button{padding:8px;margin:0;min-width:0}
+.jrow{display:grid;grid-template-columns:1fr 110px 40px;gap:6px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="home">
+<div class="row" style="justify-content:space-between"><h1>Buku Servis</h1><button class="p" id="add" disabled>Tambah kendaraan</button></div>
+<div id="note" class="mute">Memuat data…</div>
+<div id="alerts"></div>
+<div id="list"></div>
+<div class="row"><button class="p" id="unduh" disabled>Unduh cadangan data</button><button id="pulih" disabled>Pulihkan cadangan</button></div>
+<input id="fp" type="file" accept=".json,application/json" hidden><p id="ket" class="mute" role="status"></p>
+</main>
+<main id="dlg" hidden></main>
+<script>
+const $=s=>document.querySelector(s), dlg=$('#dlg');
+dlg.showModal=()=>{$('#home').hidden=true;dlg.hidden=false;scrollTo(0,0)};
+dlg.close=()=>{dlg.hidden=true;$('#home').hidden=false;dlg.innerHTML='';dlg.oninput=null};
+const hariKe=s=>Math.round((new Date(s+'T00:00')-new Date(iso(new Date())+'T00:00'))/864e5);
+function tempo(s){
+  if(!s)return {k:'mute',t:'belum diisi'};
+  const h=hariKe(s);
+  return {k:h<0?'lewat':h<=30?'segera':'aman',t:tgl(s)+(h<0?` (telat ${-h} hari)`:h===0?' (hari ini)':` (${h} hari lagi)`)};
+}
+const dokumen=v=>[['Pajak',tempo(v.pajak)],['STNK',tempo(v.stnk)]];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rp=n=>'Rp '+(+n||0).toLocaleString('id-ID'), km=n=>(+n||0).toLocaleString('id-ID')+' km';
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const tgl=s=>s?new Date(s+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
+let V=[], col=null;
+
+function status(v){
+  const s=[...v.servis].sort((a,b)=>b.tgl.localeCompare(a.tgl))[0];
+  if(!s||(!s.nextTgl&&!s.nextKm))return null;
+  const hari=s.nextTgl?Math.round((new Date(s.nextTgl+'T00:00')-new Date(iso(new Date())+'T00:00'))/864e5):Infinity;
+  const sisa=s.nextKm?s.nextKm-v.km:Infinity;
+  const k=hari<=0||sisa<=0?'lewat':hari<=7||sisa<=500?'segera':'aman';
+  const t=[];
+  if(s.nextTgl)t.push(tgl(s.nextTgl)+(hari<0?` (telat ${-hari} hari)`:hari===0?' (hari ini)':` (${hari} hari lagi)`));
+  if(s.nextKm)t.push(km(s.nextKm)+(sisa<=0?' (sudah tercapai)':` (${km(sisa)} lagi)`));
+  return {k,t:t.join(' atau '),nk:s.nextKm,baris:t};
+}
+function tambah(t,n){
+  const a=new Date(t+'T00:00'),h=a.getDate();a.setDate(1);a.setMonth(a.getMonth()+n);
+  a.setDate(Math.min(h,new Date(a.getFullYear(),a.getMonth()+1,0).getDate()));return iso(a);
+}
+const batas=p=>Promise.race([p,new Promise((_,no)=>setTimeout(no,8000))]);
+const simpanFoto=async(id,data)=>col?batas(col.doc('f'+id).set({foto:data})):localStorage.setItem('foto_'+id,data);
+const ambilFoto=async id=>col?(await col.doc('f'+id).get()).data()?.foto:localStorage.getItem('foto_'+id);
+const hapusFoto=id=>{try{col?col.doc('f'+id).delete().catch(()=>{}):localStorage.removeItem('foto_'+id)}catch(e){}};
+function kecilkan(file){
+  return new Promise((ya,no)=>{
+    const r=new FileReader();r.onerror=no;
+    r.onload=()=>{const g=new Image();g.onerror=no;g.onload=()=>{
+      const k=Math.min(1,900/Math.max(g.width,g.height)),c=document.createElement('canvas');
+      c.width=g.width*k;c.height=g.height*k;c.getContext('2d').drawImage(g,0,0,c.width,c.height);
+      ya(c.toDataURL('image/jpeg',.6));
+    };g.src=r.result};
+    r.readAsDataURL(file);
+  });
+}
+function tampil(wadah,src){
+  let g=wadah.querySelector('img.foto');
+  if(!g){g=document.createElement('img');g.className='foto';g.alt='Foto kilometer';wadah.append(g)}
+  g.src=src;
+}
+const total=s=>s.parts.reduce((a,p)=>a+p.qty*p.harga,0)+s.jasa;
+
+function render(){
+  const open=[...document.querySelectorAll('details[open]')].map(d=>d.dataset.id);
+  $('#note').textContent=V.length?(col?'':'Data tersimpan hanya di browser ini.'):'Belum ada kendaraan. Tambahkan motor atau mobil pertama Anda.';
+  $('#alerts').innerHTML=V.map(v=>dokumen(v).filter(([,d])=>d.k==='lewat'||d.k==='segera').map(([n,d])=>`<section class="al ${d.k}" role="alert"><b>${esc(v.plat)}: tempo ${n}</b><div>${d.t}</div></section>`).join('')).join('')+V.map(v=>{const x=status(v);return x&&x.k!=='aman'?`<section class="al ${x.k}" role="alert"><b>${esc(v.plat)}: ${x.k==='lewat'?'waktunya servis':'segera servis'}</b><div>${x.t}</div></section>`:''}).join('');
+  $('#list').innerHTML=V.map(v=>{const x=status(v);return `<section>
+  <div class="row" style="justify-content:space-between"><span class="plate">${esc(v.plat)}</span><span>${esc(v.jenis)} ${esc(v.nama)}</span></div>
+  ${dokumen(v).map(([n,d])=>`<div>${n}: <b class="${d.k}">${d.t}</b></div>`).join('')}
+  ${x?`<div class="merah">${x.nk?`<div>KM servis berikutnya</div><div class="besar">${km(x.nk)}</div>`:''}<div>Servis berikutnya:</div>${x.baris.map(t=>`<div>${t}</div>`).join('')}</div>`:'<p class="mute">Catat servis untuk mengaktifkan pengingat.</p>'}
+  <div class="row"><button class="p" data-a="servis" data-v="${v.id}">Catat servis</button><button data-a="ubah" data-v="${v.id}">Ubah data</button><button data-a="hapusV" data-v="${v.id}">Hapus</button></div>
+  <p class="mute">Total servis: ${rp(v.servis.reduce((a,s)=>a+total(s),0))}</p>
+  ${[...v.servis].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(s=>`<details data-id="${s.id}"><summary>${tgl(s.tgl)}, ${km(s.km)}, <b>${rp(total(s))}</b></summary>
+  <pre>${esc(s.kerja)}</pre>${s.parts.map(p=>`<div>${esc(p.nama)} × ${p.qty}: ${rp(p.qty*p.harga)}</div>`).join('')}
+  ${(s.jasaList||(s.jasa?[{nama:'Jasa',harga:s.jasa}]:[])).map(j=>`<div>${esc(j.nama)}: ${rp(j.harga)}</div>`).join('')}
+  <div>Part: ${rp(total(s)-s.jasa)}<br>Jasa: ${rp(s.jasa)}</div>${s.foto?`<button data-a="foto" data-v="${v.id}" data-s="${s.id}">Lihat foto km</button> `:''}<button class="p" data-a="editS" data-v="${v.id}" data-s="${s.id}">Edit catatan</button> <button data-a="hapusS" data-v="${v.id}" data-s="${s.id}">Hapus catatan</button></details>`).join('')}
+  </section>`}).join('');
+  open.forEach(i=>{const d=document.querySelector(`details[data-id="${i}"]`);if(d)d.open=true});
+}
+
+async function save(v,del){
+  const {_foto,...bersih}=v;v=bersih;
+  try{
+    if(_foto)await simpanFoto(_foto.id,_foto.data);
+    if(col){await Promise.race([del?col.doc(v.id).delete():col.doc(v.id).set(v),new Promise((_,no)=>setTimeout(no,8000))])}
+    else{V=V.filter(x=>x.id!==v.id);if(!del)V.push(v);render();localStorage.setItem('servis',JSON.stringify(V))}
+    return true;
+  }catch(e){$('#note').textContent='Gagal menyimpan. Coba lagi.';return false}
+}
+
+function form(html,ok){
+  dlg.innerHTML=html+'<p id="err" class="lewat" role="alert"></p><div class="row"><button class="p" id="ok">Simpan</button><button id="no">Batal</button></div>';
+  $('#no').onclick=()=>dlg.close();
+  $('#ok').onclick=async()=>{
+    const msg=ok();
+    if(typeof msg==='string'){$('#err').textContent=msg;return}
+    $('#ok').disabled=true;
+    if(await save(msg))dlg.close();else{$('#ok').disabled=false;$('#err').textContent='Gagal menyimpan. Coba lagi.'}
+  };
+  dlg.showModal();
+}
+const val=i=>$('#'+i).value.trim();
+
+function kendaraan(v){
+  const id=v?v.id:'v'+Date.now();
+  form(`<h2>${v?'Ubah data':'Tambah'} kendaraan</h2>
+  <label>Jenis<select id="jenis"><option>Motor</option><option ${v&&v.jenis==='Mobil'?'selected':''}>Mobil</option></select></label>
+  <label>Nomor plat<input id="plat" placeholder="B 1234 XYZ" value="${esc(v?.plat)}"></label>
+  <label>Merek dan tipe<input id="nama" value="${esc(v?.nama)}"></label>
+  <label>Kilometer sekarang<input id="km" type="number" min="0" inputmode="numeric" value="${v?v.km:''}"></label>
+  <label>Jatuh tempo pajak tahunan<input id="pajak" type="date" value="${esc(v?.pajak)}"></label>
+  <label>Masa berlaku STNK (5 tahunan)<input id="stnk" type="date" value="${esc(v?.stnk)}"></label>`,
+  ()=>val('plat')?{servis:[],...v,id,jenis:val('jenis'),plat:val('plat').toUpperCase(),nama:val('nama'),km:+val('km')||0,pajak:val('pajak'),stnk:val('stnk')}:'Isi nomor plat.');
+}
+$('#add').onclick=()=>kendaraan();
+
+function servis(v,s){
+  const id=s?s.id:'s'+Date.now();
+  const [iv,bln]=v.jenis==='Motor'?[2000,2]:[10000,6];
+  const d=new Date();d.setMonth(d.getMonth()+bln);
+  const sel=s?(s.nextKm?Math.max(0,s.nextKm-s.km):0):iv;
+  const bsel=!s?bln:!s.nextTgl?0:([1,2,3,4,5,6,7,8,9,10,11,12].find(n=>tambah(s.tgl,n)===s.nextTgl)||'x');
+  let foto=null;
+  const tglNext=()=>val('nt')==='x'?s.nextTgl:+val('nt')&&val('tgl')?tambah(val('tgl'),+val('nt')):'';
+  const opsi=[...new Set([0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000,sel])].sort((a,b)=>a-b);
+  form(`<h2>${s?'Edit':'Catat'} servis ${esc(v.plat)}</h2>
+  <label class="kotak kuning">Tanggal servis<input id="tgl" type="date" value="${s?s.tgl:iso(new Date())}"></label>
+  <div class="kotak hijau" id="kkm"><label>Kilometer saat servis<input id="km" type="number" value="${s?s.km:v.km}" inputmode="numeric"></label>
+  <div class="row"><button id="kam">📷 Ambil foto</button><button id="gal">🖼️ Dari galeri</button></div>
+  <input id="fk" type="file" accept="image/*" capture="environment" hidden><input id="fg" type="file" accept="image/*" hidden></div>
+  <label class="kotak ungu">Rincian pekerjaan<textarea id="kerja" rows="3">${esc(s?.kerja)}</textarea></label>
+  <div class="kotak biru"><div class="mute">Part: nama, jumlah, harga satuan</div><div id="parts"></div>
+  <button id="addp">Tambah part</button></div>
+  <div class="kotak pink"><div class="mute">Jasa: nama pekerjaan, harga</div><div id="jasas"></div>
+  <button id="addj">Tambah jasa</button></div>
+  <div class="kotak oranye"><div class="row"><label>Servis lagi dalam<select id="nt">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}" ${n===bsel?'selected':''}>${n?n+' bulan':'Tanpa tanggal'}</option>`).join('')}${bsel==='x'?`<option value="x" selected>${tgl(s.nextTgl)}</option>`:''}</select></label><label>atau setelah<select id="nk">${opsi.map(n=>`<option value="${n}" ${n===sel?'selected':''}>${n?km(n):'Tanpa km'}</option>`).join('')}</select></label></div>
+  <p class="mute" id="info"></p></div>
+  <div class="kotak toska">Total: <b id="tot">Rp 0</b></div>`,()=>{
+    if(!val('tgl'))return 'Isi tanggal servis.';
+    const k=+val('km')||0;
+    const baru={id,tgl:val('tgl'),km:k,kerja:val('kerja'),parts:parts(),jasa:jumlah(),jasaList:jasas(),nextTgl:tglNext(),foto:!!(foto||s?.foto),nextKm:+val('nk')?k+(+val('nk')):0};
+    return {...v,km:Math.max(v.km,k),servis:[...v.servis.filter(x=>x.id!==id),baru],_foto:foto?{id,data:foto}:null};
+  });
+  const parts=()=>[...dlg.querySelectorAll('.part')].map(r=>{const [n,q,h]=r.querySelectorAll('input');return{nama:n.value.trim(),qty:+q.value||0,harga:+h.value||0}}).filter(p=>p.nama);
+  const jasas=()=>[...dlg.querySelectorAll('.jrow')].map(r=>{const [n,h]=r.querySelectorAll('input');return{nama:n.value.trim()||'Jasa',harga:+h.value||0}}).filter(j=>j.harga||j.nama!=='Jasa');
+  const jumlah=()=>jasas().reduce((a,j)=>a+j.harga,0);
+  const hitung=()=>$('#tot').textContent=rp(total({parts:parts(),jasa:jumlah()}));
+  $('#addj').onclick=()=>{
+    const r=document.createElement('div');r.className='jrow';
+    r.innerHTML='<input aria-label="Nama jasa" placeholder="Nama jasa"><input aria-label="Harga jasa" type="number" min="0" placeholder="Harga"><button aria-label="Hapus jasa">×</button>';
+    r.querySelector('button').onclick=()=>{r.remove();hitung()};
+    $('#jasas').append(r);
+  };
+  $('#addj').onclick();
+  $('#addp').onclick=()=>{
+    const r=document.createElement('div');r.className='part';
+    r.innerHTML='<input aria-label="Nama part" placeholder="Nama part"><input aria-label="Jumlah" type="number" value="1" min="1"><input aria-label="Harga satuan" type="number" placeholder="Harga"><button aria-label="Hapus part">×</button>';
+    r.querySelector('button').onclick=()=>{r.remove();hitung()};
+    $('#parts').append(r);
+  };
+  $('#addp').onclick();
+  let jeda;
+  dlg.oninput=()=>{clearTimeout(jeda);jeda=setTimeout(()=>{if($('#tot'))hitung()},300)};
+  const info=()=>{const t=[tglNext()&&tgl(tglNext()),+val('nk')&&km((+val('km')||0)+(+val('nk')))].filter(Boolean);$('#info').textContent=t.length?'Servis berikutnya: '+t.join(' atau '):''};
+  $('#tgl').onchange=$('#nt').onchange=$('#km').onchange=$('#nk').onchange=info;
+  $('#kam').onclick=()=>$('#fk').click();
+  $('#gal').onclick=()=>$('#fg').click();
+  $('#fk').onchange=$('#fg').onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{foto=await kecilkan(file);tampil($('#kkm'),foto)}catch(x){$('#err').textContent='Foto tidak bisa dibaca. Coba foto lain.'}
+  };
+  if(s?.foto){const wadah=$('#kkm');ambilFoto(id).then(src=>{if(src&&!foto)tampil(wadah,src)}).catch(()=>{})}
+  if(s){
+    const isi=(tombol,kotak,data)=>{$(kotak).innerHTML='';data.forEach(nilai=>{$(tombol).onclick();[...$(kotak).lastChild.querySelectorAll('input')].forEach((el,i)=>el.value=nilai[i])})};
+    isi('#addp','#parts',s.parts.map(p=>[p.nama,p.qty,p.harga]));
+    isi('#addj','#jasas',(s.jasaList||(s.jasa?[{nama:'Jasa',harga:s.jasa}]:[])).map(j=>[j.nama,j.harga]));
+  }
+  info();hitung();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const v=V.find(x=>x.id===b.dataset.v);if(!v)return;
+  const a=b.dataset.a;
+  dlg.oninput=null;
+  if(a==='servis')return servis(v);
+  if(a==='ubah')return kendaraan(v);
+  if(a==='foto')return ambilFoto(b.dataset.s).then(src=>{if(src)tampil(b.parentElement,src)}).catch(()=>b.textContent='Foto gagal dimuat, coba lagi');
+  if(a==='editS')return servis(v,v.servis.find(x=>x.id===b.dataset.s));
+  if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent='Ketuk lagi untuk hapus';return}
+  if(a==='hapusV')v.servis.filter(s=>s.foto).forEach(s=>hapusFoto(s.id));else hapusFoto(b.dataset.s);
+  if(a==='hapusV')save(v,true);
+  else save({...v,servis:v.servis.filter(s=>s.id!==b.dataset.s)});
+});
+
+const siap=()=>['#add','#unduh','#pulih'].forEach(i=>$(i).disabled=false);
+const ket=t=>$('#ket').textContent=t;
+$('#unduh').onclick=async()=>{
+  ket('Menyiapkan cadangan…');
+  const foto={};let gagal=0;
+  for(const s of V.flatMap(v=>v.servis).filter(s=>s.foto)){try{const f=await batas(ambilFoto(s.id));f?foto[s.id]=f:gagal++}catch(e){gagal++}}
+  const data=JSON.stringify({kendaraan:V,foto}), filename='cadangan-servis-'+iso(new Date())+'.json';
+  try{
+    if(window.claude){
+      const d=await claude.use('downloads');
+      if(!d)return ket('Unduhan tidak tersedia di tampilan ini. Coba buka lewat browser.');
+      await d.save({filename,data});
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove();
+    }
+    ket(gagal?`Cadangan dibuat, tetapi ${gagal} foto tidak terbawa.`:'Cadangan dibuat. Cek folder Unduhan.');
+  }catch(e){ket('Unduhan dibatalkan atau gagal.')}
+};
+$('#pulih').onclick=()=>$('#fp').click();
+$('#fp').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const aman=i=>/^[\w-]+$/.test(i);
+  try{
+    const d=JSON.parse(await file.text());
+    const daftar=d.kendaraan.map(v=>{
+      if(!aman(v.id)||!v.servis.every(s=>aman(s.id)))throw 0;
+      return {...v,km:+v.km||0,servis:v.servis.map(s=>({...s,km:+s.km||0,nextKm:+s.nextKm||0,jasa:+s.jasa||0,parts:s.parts.map(p=>({nama:String(p.nama),qty:+p.qty||0,harga:+p.harga||0}))}))};
+    });
+    ket('Memulihkan…');
+    for(const [i,f] of Object.entries(d.foto||{}))if(aman(i)&&String(f).startsWith('data:image/'))await simpanFoto(i,f);
+    for(const v of daftar)if(!await save(v))throw 0;
+    ket(daftar.length+' kendaraan dipulihkan.');
+  }catch(x){ket('Pemulihan gagal. Pastikan file cadangan benar dan ruang penyimpanan cukup.')}
+};
+(async()=>{
+  try{
+    const db=window.claude&&await claude.use('db'), user=db&&await claude.use('user');
+    const id=user&&await user.id();
+    if(id){
+      col=db.collection('data/users/'+id);
+      col.onSnapshot(s=>{V=s.docs.map(d=>({...d.data()})).filter(d=>d.servis);siap();render()},()=>$('#note').textContent='Data gagal dimuat. Buka ulang halaman.');
+      return;
+    }
+  }catch(e){col=null}
+  try{V=JSON.parse(localStorage.getItem('servis'))||[]}catch(e){}
+  siap();render();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+navigator.storage?.persist?.();
+</script>
+</body>
+</html>
